@@ -37,9 +37,6 @@
         "createRelease": false
       },
       "projectChangelogs": false
-    },
-    "git": {
-      "commitMessage": "chore(release): v{version}"
     }
   }
 }
