@@ -1,4 +1,5 @@
-#pragma once
+#ifndef SRC_DOCKER_H_
+#define SRC_DOCKER_H_
 
 #include <stdbool.h>
 
@@ -70,11 +71,11 @@ const char *compose_command_to_string(enum ComposeCommand command);
 
 /* The command line split into compose's global flags and the subcommand. */
 typedef struct {
-    StrVec globals;        /* global flags (and their values) exactly as given */
-    bool has_command;      /* false when only global flags (or nothing) were given */
+    StrVec globals;   /* global flags (and their values) exactly as given */
+    bool has_command; /* false when only global flags (or nothing) were given */
     enum ComposeCommand command;
-    StrVec command_args;   /* the subcommand word and everything after it */
-    bool help;             /* -h/--help given as a global flag */
+    StrVec command_args; /* the subcommand word and everything after it */
+    bool help;           /* -h/--help given as a global flag */
 } ComposeArgs;
 
 int compose_args_parse(int argc, char *argv[], ComposeArgs *out);
@@ -88,3 +89,5 @@ int compose_list_services(const StrVec *compose, bool running_only, StrVec *serv
 
 /* The compose project name, as compose resolves it. Returns a malloc'd string or NULL. */
 char *compose_project_name(const StrVec *compose);
+
+#endif  // SRC_DOCKER_H_

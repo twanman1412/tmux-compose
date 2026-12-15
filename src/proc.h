@@ -1,4 +1,5 @@
-#pragma once
+#ifndef SRC_PROC_H_
+#define SRC_PROC_H_
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -32,3 +33,5 @@ char *shell_quote(const char *s);
 
 /* Join argv into one sh-quoted command line. Returns a malloc'd string. */
 char *shell_join(const StrVec *v);
+
+#endif  // SRC_PROC_H_

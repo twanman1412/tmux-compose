@@ -75,7 +75,7 @@ static int compose_up(const StrVec *compose, const StrVec *command_args) {
     strvec_init(&argv);
     if (strvec_extend(&argv, compose) != 0 || strvec_extend(&argv, command_args) != 0 ||
             (!strvec_contains(command_args, "-d") && !strvec_contains(command_args, "--detach") &&
-             strvec_push(&argv, "--detach") != 0)) {
+                    strvec_push(&argv, "--detach") != 0)) {
         strvec_free(&argv);
         return -1;
     }

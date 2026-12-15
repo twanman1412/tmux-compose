@@ -16,16 +16,16 @@ struct ActionKey {
 
 /* Keys in the tmux-compose key table, entered with prefix + TMUX_COMPOSE_KEY (default A). */
 static const struct ActionKey action_keys[] = {
-    {"s", "shell"},
-    {"e", "exec"},
-    {"r", "restart"},
-    {"x", "stop"},
-    {"u", "start"},
-    {"l", "logs"},
+        {"s", "shell"},
+        {"e", "exec"},
+        {"r", "restart"},
+        {"x", "stop"},
+        {"u", "start"},
+        {"l", "logs"},
 };
 
 static const char *const help_text =
-    "tmux-compose: s shell | e exec | r restart | x stop | u start | l logs";
+        "tmux-compose: s shell | e exec | r restart | x stop | u start | l logs";
 
 char *tmux_session_name_for(const char *project) {
     static const char prefix[] = "tmux-compose_";
@@ -120,15 +120,9 @@ static int tag_window(const char *window_id, const char *service, const char *ro
     int rc;
 
     strvec_init(&argv);
-    rc = strvec_push_many(&argv, (const char *const[]){
-            "tmux",
-            "set-option", "-w", "-t", window_id, "@tc_service", service, ";",
-            "set-option", "-w", "-t", window_id, "@tc_role", role,
-            }, 14U);
+    rc = strvec_push_many(&argv, (const char *const[]){"tmux", "set-option", "-w", "-t", window_id, "@tc_service", service, ";", "set-option", "-w", "-t", window_id, "@tc_role", role}, 14U);
     if (rc == 0 && strcmp(role, TC_ROLE_LOGS) == 0) {
-        rc = strvec_push_many(&argv, (const char *const[]){
-                ";", "set-option", "-w", "-t", window_id, "remain-on-exit", "on",
-                }, 7U);
+        rc = strvec_push_many(&argv, (const char *const[]){";", "set-option", "-w", "-t", window_id, "remain-on-exit", "on"}, 7U);
     }
     if (rc == 0) {
         rc = proc_run(argv.items) == 0 ? 0 : -1;
@@ -148,14 +142,10 @@ static char *create_window(const char *session_name, bool create_session, bool d
 
     strvec_init(&argv);
     if (create_session) {
-        rc = strvec_push_many(&argv, (const char *const[]){
-                "tmux", "new-session", "-d", "-P", "-F", "#{window_id}", "-s", session_name,
-                }, 8U);
+        rc = strvec_push_many(&argv, (const char *const[]){"tmux", "new-session", "-d", "-P", "-F", "#{window_id}", "-s", session_name}, 8U);
     } else {
         target = session_target(session_name, ":");
-        rc = target == NULL ? -1 : strvec_push_many(&argv, (const char *const[]){
-                "tmux", "new-window", "-P", "-F", "#{window_id}", "-t", target,
-                }, 7U);
+        rc = target == NULL ? -1 : strvec_push_many(&argv, (const char *const[]){"tmux", "new-window", "-P", "-F", "#{window_id}", "-t", target}, 7U);
         if (rc == 0 && detached) {
             rc = strvec_push(&argv, "-d");
         }
@@ -220,9 +210,15 @@ static char *find_logs_window(const char *session_name, const char *service, boo
         return NULL;
     }
     output = proc_capture((char *[]){
-            "tmux", "list-windows", "-t", target, "-F",
-            "#{window_id}\t#{@tc_role}\t#{pane_dead}\t#{@tc_service}", NULL,
-            }, true, &status);
+                                  "tmux",
+                                  "list-windows",
+                                  "-t",
+                                  target,
+                                  "-F",
+                                  "#{window_id}\t#{@tc_role}\t#{pane_dead}\t#{@tc_service}",
+                                  NULL,
+                          },
+            true, &status);
     free(target);
     if (output == NULL || status != 0) {
         free(output);
@@ -280,12 +276,28 @@ static int set_session_options(const TmuxSession *session) {
         return -1;
     }
     rc = proc_run((char *[]){
-            "tmux",
-            "set-option", "-t", target, "@tc_compose", session->compose_shell, ";",
-            "set-option", "-t", target, "@tc_dir", session->workdir, ";",
-            "set-option", "-t", target, "@tc_self", session->self_path,
-            NULL,
-            }) == 0 ? 0 : -1;
+                 "tmux",
+                 "set-option",
+                 "-t",
+                 target,
+                 "@tc_compose",
+                 session->compose_shell,
+                 ";",
+                 "set-option",
+                 "-t",
+                 target,
+                 "@tc_dir",
+                 session->workdir,
+                 ";",
+                 "set-option",
+                 "-t",
+                 target,
+                 "@tc_self",
+                 session->self_path,
+                 NULL,
+         }) == 0
+                 ? 0
+                 : -1;
     free(target);
     return rc;
 }
@@ -301,21 +313,13 @@ static int install_bindings(void) {
     }
 
     strvec_init(&argv);
-    rc = strvec_push_many(&argv, (const char *const[]){
-            "tmux", "bind-key", "-T", "prefix", key,
-            "if-shell", "-F", "#{@tc_self}",
-            "switch-client -T tmux-compose",
-            "display-message 'tmux-compose: not a tmux-compose session'",
-            ";", "bind-key", "-T", TC_KEY_TABLE, "?", "display-message", help_text,
-            }, 17U);
+    rc = strvec_push_many(&argv, (const char *const[]){"tmux", "bind-key", "-T", "prefix", key, "if-shell", "-F", "#{@tc_self}", "switch-client -T tmux-compose", "display-message 'tmux-compose: not a tmux-compose session'", ";", "bind-key", "-T", TC_KEY_TABLE, "?", "display-message", help_text}, 17U);
 
     for (size_t i = 0; rc == 0 && i < sizeof(action_keys) / sizeof(action_keys[0]); i++) {
         char command[256];
         snprintf(command, sizeof(command),
                 "#{q:@tc_self} --action %s #{q:session_name} #{q:window_id}", action_keys[i].action);
-        rc = strvec_push_many(&argv, (const char *const[]){
-                ";", "bind-key", "-T", TC_KEY_TABLE, action_keys[i].key, "run-shell", "-b", command,
-                }, 8U);
+        rc = strvec_push_many(&argv, (const char *const[]){";", "bind-key", "-T", TC_KEY_TABLE, action_keys[i].key, "run-shell", "-b", command}, 8U);
     }
 
     if (rc == 0) {
