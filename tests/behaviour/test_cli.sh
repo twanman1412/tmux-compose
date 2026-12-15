@@ -53,7 +53,10 @@ windows() {
 # ----------------------------------------------------------------- tests ---
 
 help_prints_usage() {
-    "$bin" --help 2>&1 | grep -q '^Usage:'
+    # Capture first: grep -q exits on the first match, and with pipefail the
+    # writer's SIGPIPE would fail the test.
+    "$bin" --help > "$work/help" 2>&1
+    grep -q '^Usage:' "$work/help"
 }
 
 other_commands_pass_through_with_global_flags() {
@@ -83,7 +86,8 @@ up_starts_the_stack_detached() {
     "$bin" up --build < /dev/null || true
 
     grep -qx 'up --build --detach' "$FAKE_COMPOSE_LOG"
-    windows | grep -q '^web:'
+    windows > "$work/windows"
+    grep -q '^web:' "$work/windows"
 }
 
 refuses_to_open_without_running_services() {
