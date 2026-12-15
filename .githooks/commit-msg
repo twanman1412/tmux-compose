@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Enforces Conventional Commits: release tooling reads the subject to pick the
+# next version and write the changelog.
+set -euo pipefail
+
+subject=$(head -n 1 "$1")
+pattern='^(feat|fix|refactor|perf|test|docs|build|ci|chore|style|revert)(\([a-z0-9._/-]+\))?!?: [^ ].*$'
+
+if [[ $subject =~ ^(Merge|Revert|fixup!|squash!|amend!) ]] || [[ $subject =~ $pattern ]]; then
+    exit 0
+fi
+
+echo "commit-msg: '$subject' is not a Conventional Commit, e.g. 'feat(tmux): add pane layout'" >&2
+exit 1

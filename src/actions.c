@@ -14,16 +14,16 @@
  * Using parameters instead of string building keeps user input and names out of the quoting.
  */
 static const char shell_script[] =
-    "eval \"$1 exec \\\"\\$2\\\" sh -c \\\"\\$3\\\"\"; s=$?; "
-    "if [ \"$s\" -ne 0 ]; then printf '\\n[%s: exit %d] press enter to close' \"$2\" \"$s\"; read -r _; fi";
+        "eval \"$1 exec \\\"\\$2\\\" sh -c \\\"\\$3\\\"\"; s=$?; "
+        "if [ \"$s\" -ne 0 ]; then printf '\\n[%s: exit %d] press enter to close' \"$2\" \"$s\"; read -r _; fi";
 
 static const char container_shell[] =
-    "if command -v bash >/dev/null 2>&1; then exec bash; else exec sh; fi";
+        "if command -v bash >/dev/null 2>&1; then exec bash; else exec sh; fi";
 
 static const char exec_script[] =
-    "printf 'exec in %s> ' \"$2\"; IFS= read -r c || exit 0; [ -n \"$c\" ] || exit 0; "
-    "eval \"$1 exec \\\"\\$2\\\" sh -c \\\"\\$c\\\"\"; s=$?; "
-    "printf '\\n[exit %d] press enter to close' \"$s\"; read -r _";
+        "printf 'exec in %s> ' \"$2\"; IFS= read -r c || exit 0; [ -n \"$c\" ] || exit 0; "
+        "eval \"$1 exec \\\"\\$2\\\" sh -c \\\"\\$c\\\"\"; s=$?; "
+        "printf '\\n[exit %d] press enter to close' \"$s\"; read -r _";
 
 /* Runs `<compose> <verb> <service>` with the compose prefix kept as a shell string. */
 static const char verb_script[] = "eval \"$1 \\\"\\$2\\\" \\\"\\$3\\\"\"";
@@ -44,9 +44,7 @@ static int open_window(const ActionContext *ctx, const char *suffix, const char 
     snprintf(window_name, sizeof(window_name), "%s-%s", ctx->service, suffix);
 
     strvec_init(&argv);
-    rc = strvec_push_many(&argv, (const char *const[]){
-            "sh", "-c", script, "tmux-compose", ctx->compose, ctx->service,
-            }, 6U);
+    rc = strvec_push_many(&argv, (const char *const[]){"sh", "-c", script, "tmux-compose", ctx->compose, ctx->service}, 6U);
     if (rc == 0 && arg3 != NULL) {
         rc = strvec_push(&argv, arg3);
     }
@@ -66,8 +64,15 @@ static int run_verb(const ActionContext *ctx, const char *verb, const char *doin
 
     tmux_message("tmux-compose: %s %s...", doing, ctx->service);
     status = proc_run_quiet((char *[]){
-            "sh", "-c", (char *)verb_script, "tmux-compose", ctx->compose, (char *)verb, ctx->service, NULL,
-            });
+            "sh",
+            "-c",
+            (char *)verb_script,
+            "tmux-compose",
+            ctx->compose,
+            (char *)verb,
+            ctx->service,
+            NULL,
+    });
     if (status != 0) {
         tmux_message("tmux-compose: '%s %s' failed (exit %d)", verb, ctx->service, status);
         return -1;
