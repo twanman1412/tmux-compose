@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Checks the formatting of staged C files with the pinned clang-format.
+set -euo pipefail
+
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.c' '*.h')
+[ -z "$files" ] && exit 0
+
+if [ ! -x .tools/bin/clang-format ]; then
+    echo "pre-commit: run 'make tools' to install the pinned clang-format" >&2
+    exit 1
+fi
+
+# shellcheck disable=SC2086
+if ! .tools/bin/clang-format --dry-run --Werror $files; then
+    echo "pre-commit: run 'make format' and stage the result" >&2
+    exit 1
+fi
