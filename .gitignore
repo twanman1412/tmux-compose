@@ -1,5 +1,18 @@
-# Ignore temporary files
-tmp/
+# Build output
+/build/
+/tmp/
 
-# Ignore buidl files
-build/
+# Node and Nx
+/node_modules/
+/.nx/cache/
+/.nx/workspace-data/
+
+# Pinned lint and format tools (make tools)
+/.tools/
+
+# Local settings (make secrets)
+/.env
+
+# Agents' worktrees and the review skill's working reports
+/.claude/worktrees/
+/docs/reviews/

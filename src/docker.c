@@ -12,18 +12,18 @@ struct ComposeFlagInfo {
 };
 
 static const struct ComposeFlagInfo compose_flags[] = {
-    {COMPOSE_FLAG_ALL_RESOURCES, "--all-resources", NULL, false},
-    {COMPOSE_FLAG_ANSI, "--ansi", NULL, true},
-    {COMPOSE_FLAG_COMPATIBILITY, "--compatibility", NULL, false},
-    {COMPOSE_FLAG_DRY_RUN, "--dry-run", NULL, false},
-    {COMPOSE_FLAG_ENV_FILE, "--env-file", NULL, true},
-    {COMPOSE_FLAG_FILE, "--file", "-f", true},
-    {COMPOSE_FLAG_PARALLEL, "--parallel", NULL, true},
-    {COMPOSE_FLAG_PROFILE, "--profile", NULL, true},
-    {COMPOSE_FLAG_PROGRESS, "--progress", NULL, true},
-    {COMPOSE_FLAG_PROJECT_DIRECTORY, "--project-directory", NULL, true},
-    {COMPOSE_FLAG_PROJECT_NAME, "--project-name", "-p", true},
-    {COMPOSE_FLAG_HELP, "--help", "-h", false},
+        {COMPOSE_FLAG_ALL_RESOURCES, "--all-resources", NULL, false},
+        {COMPOSE_FLAG_ANSI, "--ansi", NULL, true},
+        {COMPOSE_FLAG_COMPATIBILITY, "--compatibility", NULL, false},
+        {COMPOSE_FLAG_DRY_RUN, "--dry-run", NULL, false},
+        {COMPOSE_FLAG_ENV_FILE, "--env-file", NULL, true},
+        {COMPOSE_FLAG_FILE, "--file", "-f", true},
+        {COMPOSE_FLAG_PARALLEL, "--parallel", NULL, true},
+        {COMPOSE_FLAG_PROFILE, "--profile", NULL, true},
+        {COMPOSE_FLAG_PROGRESS, "--progress", NULL, true},
+        {COMPOSE_FLAG_PROJECT_DIRECTORY, "--project-directory", NULL, true},
+        {COMPOSE_FLAG_PROJECT_NAME, "--project-name", "-p", true},
+        {COMPOSE_FLAG_HELP, "--help", "-h", false},
 };
 
 #define COUNT_OF(a) (sizeof(a) / sizeof((a)[0]))
@@ -58,42 +58,42 @@ bool compose_flag_takes_value(enum ComposeFlag flag) {
 }
 
 static const char *const compose_commands[] = {
-    [COMPOSE_CMD_ATTACH] = "attach",
-    [COMPOSE_CMD_BRIDGE] = "bridge",
-    [COMPOSE_CMD_BUILD] = "build",
-    [COMPOSE_CMD_COMMIT] = "commit",
-    [COMPOSE_CMD_CONFIG] = "config",
-    [COMPOSE_CMD_CONVERT] = "convert",
-    [COMPOSE_CMD_CP] = "cp",
-    [COMPOSE_CMD_CREATE] = "create",
-    [COMPOSE_CMD_DOWN] = "down",
-    [COMPOSE_CMD_EVENTS] = "events",
-    [COMPOSE_CMD_EXEC] = "exec",
-    [COMPOSE_CMD_EXPORT] = "export",
-    [COMPOSE_CMD_IMAGES] = "images",
-    [COMPOSE_CMD_KILL] = "kill",
-    [COMPOSE_CMD_LOGS] = "logs",
-    [COMPOSE_CMD_LS] = "ls",
-    [COMPOSE_CMD_PAUSE] = "pause",
-    [COMPOSE_CMD_PORT] = "port",
-    [COMPOSE_CMD_PS] = "ps",
-    [COMPOSE_CMD_PUBLISH] = "publish",
-    [COMPOSE_CMD_PULL] = "pull",
-    [COMPOSE_CMD_PUSH] = "push",
-    [COMPOSE_CMD_RESTART] = "restart",
-    [COMPOSE_CMD_RM] = "rm",
-    [COMPOSE_CMD_RUN] = "run",
-    [COMPOSE_CMD_SCALE] = "scale",
-    [COMPOSE_CMD_START] = "start",
-    [COMPOSE_CMD_STATS] = "stats",
-    [COMPOSE_CMD_STOP] = "stop",
-    [COMPOSE_CMD_TOP] = "top",
-    [COMPOSE_CMD_UNPAUSE] = "unpause",
-    [COMPOSE_CMD_UP] = "up",
-    [COMPOSE_CMD_VERSION] = "version",
-    [COMPOSE_CMD_VOLUMES] = "volumes",
-    [COMPOSE_CMD_WAIT] = "wait",
-    [COMPOSE_CMD_WATCH] = "watch",
+        [COMPOSE_CMD_ATTACH] = "attach",
+        [COMPOSE_CMD_BRIDGE] = "bridge",
+        [COMPOSE_CMD_BUILD] = "build",
+        [COMPOSE_CMD_COMMIT] = "commit",
+        [COMPOSE_CMD_CONFIG] = "config",
+        [COMPOSE_CMD_CONVERT] = "convert",
+        [COMPOSE_CMD_CP] = "cp",
+        [COMPOSE_CMD_CREATE] = "create",
+        [COMPOSE_CMD_DOWN] = "down",
+        [COMPOSE_CMD_EVENTS] = "events",
+        [COMPOSE_CMD_EXEC] = "exec",
+        [COMPOSE_CMD_EXPORT] = "export",
+        [COMPOSE_CMD_IMAGES] = "images",
+        [COMPOSE_CMD_KILL] = "kill",
+        [COMPOSE_CMD_LOGS] = "logs",
+        [COMPOSE_CMD_LS] = "ls",
+        [COMPOSE_CMD_PAUSE] = "pause",
+        [COMPOSE_CMD_PORT] = "port",
+        [COMPOSE_CMD_PS] = "ps",
+        [COMPOSE_CMD_PUBLISH] = "publish",
+        [COMPOSE_CMD_PULL] = "pull",
+        [COMPOSE_CMD_PUSH] = "push",
+        [COMPOSE_CMD_RESTART] = "restart",
+        [COMPOSE_CMD_RM] = "rm",
+        [COMPOSE_CMD_RUN] = "run",
+        [COMPOSE_CMD_SCALE] = "scale",
+        [COMPOSE_CMD_START] = "start",
+        [COMPOSE_CMD_STATS] = "stats",
+        [COMPOSE_CMD_STOP] = "stop",
+        [COMPOSE_CMD_TOP] = "top",
+        [COMPOSE_CMD_UNPAUSE] = "unpause",
+        [COMPOSE_CMD_UP] = "up",
+        [COMPOSE_CMD_VERSION] = "version",
+        [COMPOSE_CMD_VOLUMES] = "volumes",
+        [COMPOSE_CMD_WAIT] = "wait",
+        [COMPOSE_CMD_WATCH] = "watch",
 };
 
 enum ComposeCommand compose_command_from_string(const char *command_str) {
@@ -231,8 +231,8 @@ int compose_list_services(const StrVec *compose, bool running_only, StrVec *serv
     strvec_init(&argv);
     if (strvec_extend(&argv, compose) != 0 ||
             (running_only
-             ? strvec_push_many(&argv, (const char *const[]){"ps", "--services", "--status", "running"}, 4U)
-             : strvec_push_many(&argv, (const char *const[]){"config", "--services"}, 2U)) != 0) {
+                            ? strvec_push_many(&argv, (const char *const[]){"ps", "--services", "--status", "running"}, 4U)
+                            : strvec_push_many(&argv, (const char *const[]){"config", "--services"}, 2U)) != 0) {
         strvec_free(&argv);
         return -1;
     }

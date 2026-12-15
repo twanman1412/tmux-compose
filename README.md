@@ -23,14 +23,20 @@ When working on multi-service apps, constantly switching between terminals and c
 
 - `tmux` (3.0 or newer)
 - Docker with the Compose plugin (`docker compose`) or the standalone `docker-compose`
-- Linux (other Unix-likes should work, but are untested)
+- Linux or macOS
 
-## Build
+## Install
+
+Download the archive for your platform from the
+[latest release](https://github.com/twanman1412/tmux-compose/releases/latest),
+check it against `SHA256SUMS`, and put the binary on your `PATH`:
 
 ```bash
-make          # builds build/tmux-compose
-make clean
+tar -xzf tmux-compose-<version>-linux-x86_64.tar.gz
+install tmux-compose-<version>-linux-x86_64/tmux-compose ~/.local/bin/
 ```
+
+Or build it yourself with `make build`, which writes `build/release/tmux-compose`.
 
 ## Usage
 
@@ -74,6 +80,18 @@ Configuration through the environment:
 
 - `TMUX_COMPOSE_KEY`: the key after the prefix (default `A`)
 - `TMUX_COMPOSE_COMPOSE`: the compose command, e.g. `podman compose` (default: `docker compose`, falling back to `docker-compose`)
+
+## Development
+
+You need a C compiler, make, Node.js 24, Python 3, tmux and Docker Compose.
+
+```bash
+make dev-setup   # dependencies, pinned clang-format/clang-tidy, .env, git hooks
+make dev         # build a debug binary and run it, e.g. make dev ARGS="up"
+```
+
+`make` lists every target. `AGENTS.md` describes the branch flow and releases,
+and `CODING_STANDARDS.md` the code style.
 
 ## Project Goals
 

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef SRC_TMUX_H_
+#define SRC_TMUX_H_
 
 #include <stdbool.h>
 
@@ -14,7 +15,7 @@ typedef struct {
     char *workdir;       /* directory compose runs from */
     char *compose_shell; /* sh-quoted compose command prefix (executable + global flags) */
     const StrVec *compose;
-    char *self_path;     /* absolute path of this binary, used by key bindings */
+    char *self_path; /* absolute path of this binary, used by key bindings */
 } TmuxSession;
 
 /* Build a session name from a compose project name ("tmux-compose_<project>"). */
@@ -41,3 +42,5 @@ char *tmux_get_option(const char *target, bool window, const char *option);
 
 /* Attach to (or switch to, when already inside tmux) the session. Only returns on failure. */
 int tmux_attach(const char *session_name);
+
+#endif  // SRC_TMUX_H_

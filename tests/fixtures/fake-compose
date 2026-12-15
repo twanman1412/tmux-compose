@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Stands in for `docker compose` in the behaviour tests. Every call is
+# appended to $FAKE_COMPOSE_LOG; the services come from $FAKE_SERVICES and
+# the running ones from $FAKE_RUNNING (both space-separated).
+set -eu
+
+echo "$*" >> "$FAKE_COMPOSE_LOG"
+
+# Skip global flags (and their values) to find the subcommand.
+args=("$@")
+i=0
+while [ $i -lt ${#args[@]} ] && [[ ${args[$i]} == -* ]]; do
+    case ${args[$i]} in
+        -f | -p | --file | --project-name | --profile | --env-file | --project-directory) i=$((i + 2)) ;;
+        *) i=$((i + 1)) ;;
+    esac
+done
+rest=("${args[@]:$i}")
+
+case "${rest[*]:-}" in
+    "config --services") printf '%s\n' $FAKE_SERVICES ;;
+    "ps --services --status running") printf '%s\n' ${FAKE_RUNNING:-} ;;
+    "config --format json") printf '{"name":"%s","services":{}}\n' "${FAKE_PROJECT:-demo}" ;;
+    # Like the real `logs --follow`, keep running until tmux stops us.
+    logs*) echo "logs for ${rest[${#rest[@]} - 1]}"; exec sleep 600 ;;
+    *) ;;
+esac

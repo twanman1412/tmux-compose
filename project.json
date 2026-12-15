@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/nx/schemas/project-schema.json",
+  "name": "tmux-compose",
+  "projectType": "application",
+  "sourceRoot": "src",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "inputs": ["native", { "env": "CC" }],
+      "outputs": ["{projectRoot}/build/release"],
+      "options": { "command": "make --no-print-directory native-build WERROR=1" }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "inputs": ["native", "tests", { "env": "CC" }],
+      "options": { "command": "make --no-print-directory native-test WERROR=1" }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "inputs": ["native", "tests", "{projectRoot}/.clang-format", "{projectRoot}/.clang-tidy"],
+      "options": { "command": "make --no-print-directory native-lint" }
+    }
+  }
+}
