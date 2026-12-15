@@ -1,6 +1,6 @@
 {
   "name": "tmux-compose",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "A lightweight wrapper around docker compose that opens each service in its own tmux window",
   "license": "MIT",
